@@ -8,6 +8,10 @@
 - PWA : manifeste et service worker qui ne met en cache que les ressources statiques ; routes API et données privées sont exclues du cache.
 - Un adaptateur optionnel compatible Responses API est prêt et exige endpoint, clé et modèle configurés côté serveur ; il reste désactivé si une variable manque. Aucun courtier ou PSP n'est connecté. Le serveur écoute sur `127.0.0.1` par défaut et convient au développement local seulement.
 
+## Cible Cloudflare en préparation
+
+Une cible distincte est ajoutée dans `cloudflare/worker.mjs` avec API Fetch, sessions et stockage D1 asynchrone; `wrangler.jsonc` configure le Worker et les actifs `public/`. Le schéma SQL D1 est versionné dans `cloudflare/migrations/`. Le mot de passe cloud utilise PBKDF2 Web Crypto, distinct du format local scrypt. La cible reprend les parcours principaux du journal, mais pas les intégrations IA, pièces jointes, brokers ou paiements. L'identifiant D1 et la migration distante restent à configurer; aucun déploiement n'a été exécuté.
+
 ## Architecture cible après cadrage d'exploitation
 
 PWA -> API HTTPS versionnée -> PostgreSQL managé et stockage objet privé ; workers asynchrones pour imports et IA ; adaptateurs remplaçables pour IA, paiement, notifications et courtiers. Garder le backend en monolithe modulaire tant que les besoins n'imposent pas la séparation en services.

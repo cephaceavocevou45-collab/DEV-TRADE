@@ -6,7 +6,7 @@ Dernière mise à jour : 10 décembre 2026
 
 - [x] Dossier indépendant DEV TRADE créé ; aucun autre projet modifié.
 - [x] PDF original conservé dans `docs/source/` ; six documents initiaux préservés.
-- [x] Dépôt Git local initialisé sans remote.
+- [x] Dépôt Git versionné sur GitHub (`main`) avec workflow Actions de tests à chaque push.
 - [x] API Node native, schéma SQLite local, inscription/connexion/session.
 - [x] Comptes, stratégies, trades manuels CRUD, calcul simple net/brut.
 - [x] Import CSV avec aperçu/confirmation, export CSV et historique import minimal.
@@ -14,11 +14,13 @@ Dernière mise à jour : 10 décembre 2026
 - [x] Indicateurs de base, PWA responsive, service worker ressources statiques.
 - [x] Vérification API initiale des candidats d'intégration documentée.
 - [x] Assistant analytique optionnel : partage explicite de trades filtrés, minimum 3 trades, observations avec preuves/limites, quota local.
-- [x] Dernier passage tests : 6 réussis, 0 échec ; syntaxe valide ; PWA/CSP et extraction IA via mock local vérifiés.
+- [x] Cible Cloudflare préparée séparément : Worker + migration D1 + configuration Wrangler; serveur SQLite local préservé.
+- [x] Dernier passage tests : 9 réussis, 0 échec ; contrôles Worker/D1 simulés localement; aucune base distante ni aucun déploiement créé.
 - [ ] Périmètre financier complet, fills/clôtures partielles, onboarding et auth e-mail/MFA.
 - [ ] Fournisseur IA réel à configurer; extraction et assistant IA restent à valider avec un vrai compte; stockage/scan de pièces jointes.
 - [ ] Connecteurs brokers, paiement, abonnements, notifications et administration.
-- [ ] Migration PostgreSQL, infrastructure de production, sauvegardes restaurables, monitoring et audit sécurité.
+- [ ] Configurer l'identifiant de la base D1 réelle, tester Wrangler et exécuter la migration distante avant déploiement.
+- [ ] Portage Cloudflare de l'extraction et de l'assistant IA, stockage de pièces jointes, broker/PSP, infrastructure de production, sauvegardes restaurables, monitoring et audit sécurité.
 
 ## Documents
 

@@ -14,7 +14,7 @@
 
 ## Résultat du dernier passage
 
-Réussi : 5 tests, 0 échec ; syntaxe valide. Un défaut d'échelle PnL a été détecté et corrigé par les tests. Le test IA passe par mock local ; aucune requête fournisseur réelle n'a été effectuée.
+Réussi : 9 tests, 0 échec ; syntaxe locale et Worker valides. Les trois tests Cloudflare utilisent un mock D1 reposant sur SQLite intégré (actifs/health, inscription/journal/statistiques/isolation, refus cross-origin). Les tests IA passent par mock local ; aucune requête fournisseur ou Cloudflare réelle n'a été effectuée.
 
 ## Couverture à ajouter
 

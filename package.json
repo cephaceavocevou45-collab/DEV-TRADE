@@ -4,6 +4,6 @@
   "private": true,
   "description": "PWA de journal et d'analyse de trading",
   "type": "module",
-  "scripts": { "dev": "node --env-file-if-exists=.env --watch server.mjs", "start": "node --env-file-if-exists=.env server.mjs", "check": "node --check server.mjs && node --check public/app.js", "test": "node --test" },
+  "scripts": { "dev": "node --env-file-if-exists=.env --watch server.mjs", "start": "node --env-file-if-exists=.env server.mjs", "cf:dev": "npx wrangler dev", "cf:migrate:local": "npx wrangler d1 migrations apply dev-trade --local", "cf:migrate:remote": "npx wrangler d1 migrations apply dev-trade --remote", "cf:deploy": "npx wrangler deploy", "check": "node --check server.mjs && node --check cloudflare/worker.mjs && node --check public/app.js", "test": "node --test --test-concurrency=1" },
   "engines": { "node": ">=22.13" }
 }
