@@ -20,6 +20,8 @@ Cette configuration est une cible séparée du serveur local (`server.mjs` + SQL
 
 Pour le formulaire Cloudflare lié au dépôt GitHub, la commande de build peut rester vide. La commande `npx wrangler deploy` convient une fois l'identifiant D1 renseigné et la migration distante appliquée. Le dépôt contient déjà `wrangler.jsonc`, qui relie les routes `/api/*` au Worker et les autres chemins aux actifs `public/`.
 
+Laisser **désactivés les builds d'aperçu** dans l'assistant Cloudflare tant qu'une deuxième base D1 de staging n'est pas créée et déclarée pour les previews. La configuration actuelle ne contient que la liaison de production; Cloudflare indique que des previews partageant le même identifiant D1 partagent également les données. Ne jamais relier un environnement d'aperçu à la base de production.
+
 ## Points à valider avant production
 
 Ajouter et tester le portage des fonctions IA avec des secrets Cloudflare, les quotas persistants, l'authentification e-mail/MFA, les pièces jointes, l'audit, les sauvegardes et la restauration. Tester les migrations sur une base dédiée avant toute donnée réelle. Configurer un domaine, les alertes et les politiques d'accès; aucun paramètre de facturation ni secret fournisseur n'est inclus.
