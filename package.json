@@ -1,0 +1,9 @@
+{
+  "name": "dev-trade",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PWA de journal et d'analyse de trading",
+  "type": "module",
+  "scripts": { "dev": "node --env-file-if-exists=.env --watch server.mjs", "start": "node --env-file-if-exists=.env server.mjs", "check": "node --check server.mjs && node --check public/app.js", "test": "node --test" },
+  "engines": { "node": ">=22.13" }
+}

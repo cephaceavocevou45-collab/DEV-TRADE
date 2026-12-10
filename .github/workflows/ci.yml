@@ -1,0 +1,28 @@
+name: Validation DEV TRADE
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Syntaxe et tests (Node.js 24)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v6
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Vérifier la syntaxe
+        run: npm run check
+
+      - name: Exécuter les tests
+        run: npm test
