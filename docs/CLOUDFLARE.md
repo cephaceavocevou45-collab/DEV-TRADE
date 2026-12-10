@@ -12,8 +12,8 @@ Cette configuration est une cible séparée du serveur local (`server.mjs` + SQL
 
 ## Préparation d'une base
 
-1. Créer une base D1 nommée `dev-trade` dans le tableau de bord Cloudflare ou avec `npx wrangler d1 create dev-trade`.
-2. Copier le `database_id` retourné dans `wrangler.jsonc`, à la place de l'identifiant local `00000000-0000-0000-0000-000000000000`.
+1. Créer une base D1 nommée `dev-trade` dans le tableau de bord Cloudflare ou avec `npx wrangler d1 create dev-trade`. La base actuellement créée porte l'ID `5b3f144d-b42a-4b9f-b1b0-f1114cce97da`.
+2. Lier la base `dev-trade` créée à ce projet avec son `database_id` configuré dans `wrangler.jsonc`.
 3. Vérifier localement avec `npm.cmd run cf:migrate:local`, puis `npm.cmd run cf:dev`.
 4. Avant le premier déploiement, créer la base distante et appliquer le schéma avec `npm.cmd run cf:migrate:remote`.
 5. Vérifier les tests et la configuration; le déploiement n'est pas déclenché automatiquement par ce guide.
