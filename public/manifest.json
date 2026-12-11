@@ -1,1 +1,40 @@
-{"name":"DEV TRADE","short_name":"DEV TRADE","description":"Journal et analyse de trading","start_url":"/","display":"standalone","background_color":"#0b1016","theme_color":"#0b1016","icons":[{"src":"/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+{
+  "id": "/",
+  "name": "DEV TRADE \u2014 Journal de trading",
+  "short_name": "DEV TRADE",
+  "description": "Journal et analyse de trading pour une discipline durable.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1016",
+  "theme_color": "#0b1016",
+  "categories": [
+    "finance",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Mon espace",
+      "url": "/connexion"
+    },
+    {
+      "name": "Cr\u00e9er un compte",
+      "url": "/inscription"
+    }
+  ]
+}
