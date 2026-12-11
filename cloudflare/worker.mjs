@@ -1,3 +1,4 @@
+import { pbkdf2 as nodePbkdf2 } from 'node:crypto';
 const encoder=new TextEncoder();
 const now=()=>new Date().toISOString();
 const id=()=>crypto.randomUUID();
@@ -13,8 +14,9 @@ function cookies(request){return Object.fromEntries((request.headers.get('cookie
 async function digest(value){const out=await crypto.subtle.digest('SHA-256',encoder.encode(value));return [...new Uint8Array(out)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function b64(bytes){return btoa(String.fromCharCode(...new Uint8Array(bytes)))}
 function unb64(text){return Uint8Array.from(atob(text),c=>c.charCodeAt(0))}
-async function passwordHash(pass){const salt=crypto.getRandomValues(new Uint8Array(16)),key=await crypto.subtle.importKey('raw',encoder.encode(pass),'PBKDF2',false,['deriveBits']),bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:210000,hash:'SHA-256'},key,256);return `pbkdf2$210000$${b64(salt)}$${b64(bits)}`}
-async function passwordMatches(pass,stored){try{const [kind,rounds,salt,expected]=stored.split('$');if(kind!=='pbkdf2')return false;const key=await crypto.subtle.importKey('raw',encoder.encode(pass),'PBKDF2',false,['deriveBits']),bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:unb64(salt),iterations:Number(rounds),hash:'SHA-256'},key,256)),want=unb64(expected);let diff=bits.length^want.length;for(let i=0;i<Math.min(bits.length,want.length);i++)diff|=bits[i]^want[i];return diff===0}catch{return false}}
+function derivePassword(pass,salt,iterations){return new Promise((resolve,reject)=>nodePbkdf2(encoder.encode(pass),salt,iterations,32,'sha256',(error,bits)=>error?reject(error):resolve(new Uint8Array(bits))))}
+async function passwordHash(pass){const salt=crypto.getRandomValues(new Uint8Array(16)),bits=await derivePassword(pass,salt,210000);return `pbkdf2$210000$${b64(salt)}$${b64(bits)}`}
+async function passwordMatches(pass,stored){try{const [kind,rounds,salt,expected]=stored.split('$');if(kind!=='pbkdf2'||!/^\d+$/.test(rounds))return false;const bits=await derivePassword(pass,unb64(salt),Number(rounds)),want=unb64(expected);let diff=bits.length^want.length;for(let i=0;i<Math.min(bits.length,want.length);i++)diff|=bits[i]^want[i];return diff===0}catch{return false}}
 const stmt=(env,sql,...args)=>env.DB.prepare(sql).bind(...args);
 const first=(env,sql,...args)=>stmt(env,sql,...args).first();
 const all=async(env,sql,...args)=>(await stmt(env,sql,...args).all()).results;
