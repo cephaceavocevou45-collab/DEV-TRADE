@@ -2,6 +2,8 @@
 
 Cette configuration est une cible séparée du serveur local (`server.mjs` + SQLite). Le Worker est défini dans `cloudflare/worker.mjs`, les actifs web restent dans `public/` et le schéma D1 versionné se trouve dans `cloudflare/migrations/`.
 
+La migration `0002_auth_attempts.sql` crée de façon idempotente la table utilisée pour limiter les tentatives de connexion, y compris sur une base où la première migration avait déjà été appliquée.
+
 ## État et périmètre
 
 - L'inscription, les sessions, comptes, stratégies, journal, statistiques, import/export CSV et suppression de compte utilisent D1.
